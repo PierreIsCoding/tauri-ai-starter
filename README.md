@@ -10,6 +10,7 @@ Asking an AI agent to "build me a desktop app" gets you something quickly, and t
 - **The groundwork eats the first weeks.** Window layout, resizable panels, settings, light and dark mode, a component library, Rust ↔ frontend commands: you rebuild it all before writing the first real feature, and agents often reach for Tauri 1 examples that no longer work.
 - **Big requests produce big, unreviewable changes.** Without a spec and a checklist there is no "done", so features grow, drift and break things nobody asked to touch.
 - **User files get mangled.** A careless rewrite reformats a Markdown or settings file the user edits by hand.
+- **You can't steer look and feel with words.** Describe a screen in a prompt and the agent picks the layout, spacing and sizes for you. Trying another idea means another round of code, so you settle for less than you wanted.
 - **The design and the code drift apart.** Mockups stop matching the app after the first build, and nobody knows which one is right.
 
 ## The solution
@@ -19,7 +20,7 @@ This template gives the agent a working app, written rules and a fixed routine, 
 - **A running app to build on.** A finished shell (top bar, resizable side panels, tabs, Settings, light/dark), a Components screen with every shadcn/ui component on the theme, and Rust commands for settings and a library folder. Replace the placeholder content instead of starting from an empty window.
 - **Context the agent reads every time.** `CLAUDE.md` holds the rules: Markdown is the source of truth, a rewrite changes only what it touches, the UI never waits on the network or AI, Tauri 2 only, no new library without asking. `context/` holds the product overview, the coding standards and the file-format contracts.
 - **One feature at a time, spec first.** `/feature define` turns a sentence into a numbered spec you review. `/feature start` builds it on a branch, `/feature test` and `/feature review` check it (build, `cargo fmt`, `clippy`, tests) and `/feature complete` merges it. You stay in charge at every step.
-- **A design that stays true (optional).** A [FigCraft](https://getartcraft.com/apps/figcraft) file mirrors the app. Change a layout or a colour there and `/design` carries it into the code; after a build, `/design-sync` updates the design. The components stay owned by the code, so the two never disagree about what a button looks like.
+- **A design twin of the app (optional).** A [FigCraft](https://getartcraft.com/apps/figcraft) file mirrors the app screen for screen, so you keep full control over look and feel, and you and the agent work in one loop on design and code. Try a screen idea in FigCraft in minutes, without code; then `/design` (or `/feature start` on a draft) has the agent build it, and after a build `/design-sync` brings the design back in step. The components stay owned by the code, so the two never disagree about what a button looks like.
 - **Cheap by default.** The expensive steps (drafting a screen in FigCraft, updating the FigCraft file to match the code) only run when you ask, so everyday features cost few tokens.
 
 ## Why use it
@@ -28,7 +29,7 @@ This template gives the agent a working app, written rules and a fixed routine, 
 - **The agent behaves the same in every session**, because the rules and decisions are written down where it reads them.
 - **Every change is reviewable**: a spec before the code, a branch, checks, then a merge.
 - **Your users' files stay theirs**: plain Markdown, formatting preserved, nothing locked in a database.
-- **What you design is what gets built**, and the design file still matches the app after the build.
+- **You control the look and feel**: test a screen idea in FigCraft first, let the agent build what you chose, and the design file still matches the app after the build.
 
 **Built with:** Tauri 2 (Rust) · React 19 · TypeScript · Vite · Tailwind CSS v4 · shadcn/ui · plain Markdown files instead of a database
 
