@@ -1,5 +1,7 @@
 # Tauri AI Starter
 
+A GitHub template for building desktop apps with Claude Code. Click **[Use this template](https://github.com/PierreIsCoding/tauri-ai-starter/generate)** to create your own repo from it, then follow **[SETUP.md](SETUP.md)**. How a feature goes from idea to merged code: **[WORKFLOW.md](WORKFLOW.md)**. How the FigCraft design maps to the code: **[design/README.md](design/README.md)**.
+
 ## The problem
 
 Asking an AI agent to "build me a desktop app" gets you something quickly, and then it starts to slip:
@@ -46,9 +48,10 @@ The Components screen shows every shadcn/ui component on the app's theme; FigCra
 
 You need Windows, [Node.js](https://nodejs.org), the [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/) (Rust and the WebView2 runtime) and [Claude Code](https://claude.com/claude-code). [FigCraft](https://getartcraft.com/apps/figcraft) only if you design in it (then set it up as [design/README.md](design/README.md#figcraft-mcp) explains).
 
-1. Click **Use this template** on GitHub (or `gh repo create my-app --template <owner>/tauri-ai-starter --private --clone`).
+1. Click **[Use this template](https://github.com/PierreIsCoding/tauri-ai-starter/generate)** on GitHub: it creates a new repo of your own from this one (or `gh repo create my-app --template PierreIsCoding/tauri-ai-starter --private --clone`). Then clone it.
 2. `npm install`, then `npm run tauri dev` to run the app.
-3. Follow **[SETUP.md](SETUP.md)**: rename the app, describe your project, write the first feature spec.
+3. Follow **[SETUP.md](SETUP.md)**: step 0 is "Create the repo" (step 1 above), and the steps after it walk you through the rest: rename the app, describe your project, write the first feature spec.
+4. Build features as **[WORKFLOW.md](WORKFLOW.md)** shows.
 
 ## How you work
 

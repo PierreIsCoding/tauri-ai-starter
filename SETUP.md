@@ -4,10 +4,10 @@ A checklist for starting a new app from this template. Tick the steps in order.
 
 ## 0. Create the repo
 
-On GitHub, click **Use this template** on the template repo, or with the GitHub CLI (replace `<owner>` with the account that holds the template):
+On GitHub, click **[Use this template](https://github.com/PierreIsCoding/tauri-ai-starter/generate)** on the template repo, then clone your new repo. Or, with the GitHub CLI:
 
 ```sh
-gh repo create my-app --template <owner>/tauri-ai-starter --private --clone
+gh repo create my-app --template PierreIsCoding/tauri-ai-starter --private --clone
 cd my-app
 npm install
 ```
