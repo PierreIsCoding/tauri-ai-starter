@@ -1,0 +1,12 @@
+flowchart TD
+    A["You change the design<br/>in FigCraft and save"] --> B["<code>/design</code><br/>compares the file<br/>with the code"]
+    B --> C{"What changed?"}
+    C -- "layout" --> L["The layout file changes<br/>AppShell.tsx, TopBar.tsx,<br/>a screen..."]
+    C -- "Theme variable" --> V["src/index.css<br/>converted to oklch"]
+    C -- "a component<br/>(Button, Tab, ...)" --> N["Not carried into the app<br/>reported, FigCraft copy<br/>set back"]
+    C -- "new screen<br/>or component" --> P["Not built.<br/>Claude suggests<br/><code>/feature define</code><br/>then the feature route"]
+    C -- "a page 'NN · Name'" --> W["Left alone: a draft<br/>waiting for<br/><code>/feature start</code>"]
+    C -- "nothing, or unsaved" --> U["Stops: save in FigCraft<br/>and run again"]
+    L --> Bld["npm run build"]
+    V --> Bld
+    Bld --> Chk["You check in<br/>npm run tauri dev,<br/>Light and Dark"]

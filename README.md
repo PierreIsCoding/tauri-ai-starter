@@ -57,34 +57,9 @@ You need Windows, [Node.js](https://nodejs.org), the [Tauri 2 prerequisites](htt
 
 Every feature goes the same way: describe it, read the spec Claude writes, build it, check it, merge it. The full guide, with who owns what between the design and the code, is in **[WORKFLOW.md](WORKFLOW.md)**.
 
-<!-- Copied from WORKFLOW.md ("Building a feature with a new screen" and "What to type"): change both together. -->
+<!-- Copied from WORKFLOW.md ("Building a feature with a new screen" and "What to type"): change both together. The diagram is docs/diagrams/feature-flow.mmd, shared with WORKFLOW.md. -->
 
-```mermaid
-flowchart TD
-    A["You describe<br/>the feature"] --> DF["<b>/feature define</b>&nbsp;&nbsp;&nbsp;<br/>writes the spec<br/>05-name-spec.md<br/>in context/features/,<br/>adds its index row"]
-    DF --> RS["You read the spec,<br/>answer open questions,<br/>approve libraries"]
-    RS -- "otherwise" --> LN["<b>/feature load 05</b>&nbsp;&nbsp;&nbsp;<br/>loads the spec"]
-    RS -- "you want<br/>a UX draft" --> LU["<b>/feature load 05 UX</b>&nbsp;&nbsp;&nbsp;<br/>loads the spec"]
-    LN --> Q{"Does the<br/>feature change<br/>the UI? Claude<br/>asks: draft<br/>the UX?"}
-    Q -- "no UI change,<br/>or you answer No" --> E
-    Q -- "you answer Yes" --> D
-    LU --> D["Claude drafts the<br/>screen in FigCraft<br/>page '05 · Name',<br/>existing components"]
-    D --> R["You review and<br/>change the layout<br/>in FigCraft, then save"]
-    R --> E["<b>/feature start</b>&nbsp;&nbsp;&nbsp;<br/>branch, builds<br/>(to the draft,<br/>if there is one)"]
-    E --> T1["<b>/feature test</b>&nbsp;&nbsp;&nbsp;<br/>unit tests"]
-    T1 --> T2["<b>/feature review</b>&nbsp;&nbsp;&nbsp;<br/>goals, build, checks"]
-    T2 --> K["<b>/feature complete</b>&nbsp;&nbsp;&nbsp;<br/>commit, merge to main"]
-    K --> Y{"Update the<br/>FigCraft file<br/>to match the<br/>new code?"}
-    Y -- "no" --> Z["Done. The FigCraft<br/>file doesn't show<br/>this feature yet"]
-    Y -- "yes" --> X["<b>/design-sync</b>&nbsp;&nbsp;&nbsp;<br/>copies the code into<br/>the FigCraft file:<br/>screen on the Shell page,<br/>draft page removed,<br/>components, renders,<br/>mapping"]
-    X --> Done["Done. The FigCraft<br/>file matches the code"]
-    classDef you fill:#F1F5F9,stroke:#64748B,color:#0F172A
-    classDef feature fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
-    classDef figcraft fill:#F3E8FF,stroke:#9333EA,color:#581C87
-    class A,RS,R,Y you
-    class DF,LU,LN,Q,E,T1,T2,K feature
-    class D,X figcraft
-```
+![Building a feature: /feature define, load (with an optional UX draft), start, test, review, complete, then an optional /design-sync](docs/images/feature-flow.png)
 
 Blue: `/feature` steps · Purple: FigCraft steps (the `UX` draft, `/design-sync`) · Grey: your steps. `05` stands for your feature's number.
 
@@ -134,6 +109,7 @@ Blue: `/feature` steps · Purple: FigCraft steps (the `UX` draft, `/design-sync`
 | `src/` | The React frontend; `src/components/ui/` holds the shadcn/ui components |
 | `src-tauri/` | The Rust backend: settings, the library folder and frontmatter that keeps its formatting |
 | `design/` | The FigCraft file, its renders and the design ↔ code mapping ([design/README.md](design/README.md)) |
+| `docs/` | Images for the docs; `docs/diagrams/` holds the diagram sources and `render.mjs`, which draws them |
 | `.claude/skills/` | The `/feature`, `/design` and `/design-sync` skills |
 | [SETUP.md](SETUP.md) | Checklist for starting a new project from this template |
 | [WORKFLOW.md](WORKFLOW.md) | How features, the design and the code move, with diagrams |

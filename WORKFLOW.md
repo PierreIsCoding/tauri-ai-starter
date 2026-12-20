@@ -57,20 +57,7 @@ Every shadcn/ui component in `src/components/ui/` has a copy except `ScrollArea`
 
 ## The three skills
 
-```mermaid
-flowchart LR
-    F["FigCraft<br/>design/shell.figcraft"]
-    C["Code<br/>src/"]
-    S["Spec<br/>context/features/"]
-    Y["You<br/>describe a feature"]
-
-    Y -- "<b>/feature define</b>&nbsp;&nbsp;&nbsp;<br/>writes the spec" --> S
-
-    F -- "<b>/design</b>&nbsp;&nbsp;&nbsp;<br/>layout + theme" --> C
-    C -- "<b>/design-sync</b>&nbsp;&nbsp;&nbsp;<br/>screens, components,<br/>theme, renders" --> F
-    S -- "<b>/feature start</b>&nbsp;&nbsp;&nbsp;<br/>builds" --> C
-    S -. "<b>/feature load 05 UX</b>&nbsp;&nbsp;&nbsp;<br/>drafts a screen<br/>(opt-in)" .-> F
-```
+![The three skills: /feature, /design and /design-sync between you, the spec, the code and FigCraft](docs/images/skills.png)
 
 | Skill | Direction | What it does |
 | --- | --- | --- |
@@ -110,32 +97,7 @@ flowchart LR
 
 Define the feature first, then load it, with a UX draft when you want one, then code, then, if you want, an update of the FigCraft file to match the new code (`/design-sync`). The draft and that update cost the most tokens, so both are opt-in. `/feature load 05 UX` (with your feature's number) drafts straight away; plain `/feature load 05` asks in a selection menu when the feature changes the UI.
 
-```mermaid
-flowchart TD
-    A["You describe<br/>the feature"] --> DF["<b>/feature define</b>&nbsp;&nbsp;&nbsp;<br/>writes the spec<br/>05-name-spec.md<br/>in context/features/,<br/>adds its index row"]
-    DF --> RS["You read the spec,<br/>answer open questions,<br/>approve libraries"]
-    RS -- "otherwise" --> LN["<b>/feature load 05</b>&nbsp;&nbsp;&nbsp;<br/>loads the spec"]
-    RS -- "you want<br/>a UX draft" --> LU["<b>/feature load 05 UX</b>&nbsp;&nbsp;&nbsp;<br/>loads the spec"]
-    LN --> Q{"Does the<br/>feature change<br/>the UI? Claude<br/>asks: draft<br/>the UX?"}
-    Q -- "no UI change,<br/>or you answer No" --> E
-    Q -- "you answer Yes" --> D
-    LU --> D["Claude drafts the<br/>screen in FigCraft<br/>page '05 · Name',<br/>existing components"]
-    D --> R["You review and<br/>change the layout<br/>in FigCraft, then save"]
-    R --> E["<b>/feature start</b>&nbsp;&nbsp;&nbsp;<br/>branch, builds<br/>(to the draft,<br/>if there is one)"]
-    E --> T1["<b>/feature test</b>&nbsp;&nbsp;&nbsp;<br/>unit tests"]
-    T1 --> T2["<b>/feature review</b>&nbsp;&nbsp;&nbsp;<br/>goals, build, checks"]
-    T2 --> K["<b>/feature complete</b>&nbsp;&nbsp;&nbsp;<br/>commit, merge to main"]
-    K --> Y{"Update the<br/>FigCraft file<br/>to match the<br/>new code?"}
-    Y -- "no" --> Z["Done. The FigCraft<br/>file doesn't show<br/>this feature yet"]
-    Y -- "yes" --> X["<b>/design-sync</b>&nbsp;&nbsp;&nbsp;<br/>copies the code into<br/>the FigCraft file:<br/>screen on the Shell page,<br/>draft page removed,<br/>components, renders,<br/>mapping"]
-    X --> Done["Done. The FigCraft<br/>file matches the code"]
-    classDef you fill:#F1F5F9,stroke:#64748B,color:#0F172A
-    classDef feature fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
-    classDef figcraft fill:#F3E8FF,stroke:#9333EA,color:#581C87
-    class A,RS,R,Y you
-    class DF,LU,LN,Q,E,T1,T2,K feature
-    class D,X figcraft
-```
+![Building a feature: /feature define, load (with an optional UX draft), start, test, review, complete, then an optional /design-sync](docs/images/feature-flow.png)
 
 Blue: `/feature` steps · Purple: FigCraft steps (the `UX` draft, `/design-sync`) · Grey: your steps. `05` stands for your feature's number.
 
@@ -143,30 +105,13 @@ Blue: `/feature` steps · Purple: FigCraft steps (the `UX` draft, `/design-sync`
 
 For changes that start in the design: moving things, spacing, panel sizes, colours.
 
-```mermaid
-flowchart TD
-    A["You change the design<br/>in FigCraft and save"] --> B["<b>/design</b>&nbsp;&nbsp;&nbsp;<br/>compares the file<br/>with the code"]
-    B --> C{"What changed?"}
-    C -- "layout" --> L["The layout file changes<br/>AppShell.tsx, TopBar.tsx,<br/>a screen..."]
-    C -- "Theme variable" --> V["src/index.css<br/>converted to oklch"]
-    C -- "a component<br/>(Button, Tab, ...)" --> N["Not carried into the app<br/>reported, FigCraft copy<br/>set back"]
-    C -- "new screen<br/>or component" --> P["Not built.<br/>Claude suggests<br/><b>/feature define</b>&nbsp;&nbsp;&nbsp;<br/>then the feature route"]
-    C -- "a page 'NN · Name'" --> W["Left alone: a draft<br/>waiting for<br/><b>/feature start</b>&nbsp;&nbsp;&nbsp;"]
-    C -- "nothing, or unsaved" --> U["Stops: save in FigCraft<br/>and run again"]
-    L --> Bld["npm run build"]
-    V --> Bld
-    Bld --> Chk["You check in<br/>npm run tauri dev,<br/>Light and Dark"]
-```
+![A design change: /design compares the FigCraft file with the code and carries layout and theme changes](docs/images/design-flow.png)
 
 ## Changing a component
 
 Components are changed in the code, never in FigCraft.
 
-```mermaid
-flowchart LR
-    A["Change the component<br/>in code, or<br/>npx shadcn@latest add"] --> B["Check in the app"]
-    B --> C["<b>/design-sync</b>&nbsp;&nbsp;&nbsp;<br/>updates its copy<br/>in FigCraft"]
-```
+![Changing a component: change it in the code, check it in the app, then /design-sync updates its FigCraft copy](docs/images/component-flow.png)
 
 ## Good to know
 
@@ -174,4 +119,5 @@ flowchart LR
 - **Renders** (`design/renders/*.png`) let you see the design without FigCraft, and git history shows visual changes. `/design-sync` renders them again; after your own edits, use the commands in [design/README.md](design/README.md#renders).
 - **Commit the design, the renders and the code together**, so each commit shows a design and a code that match.
 - **Nothing is committed automatically.** Every skill asks first.
+- **The diagrams are images.** GitHub's own Mermaid cuts off text, so each diagram is a Mermaid file in `docs/diagrams/` drawn to `docs/images/<name>.png`. After editing a `.mmd` file, run `node docs/diagrams/render.mjs` (it uses Microsoft Edge and needs a network connection) and commit the file and its image together. Write a command as `<code>/feature start</code>` and it is drawn as a dark chip.
 - **Token cost.** `define`, plain `load`, `review light` and `/design` (which reads a compact diff from `.claude/skills/design/design-diff.mjs`) are cheap. A design draft and `/design-sync` build in FigCraft through the MCP and cost the most: use them when the layout matters, and run `/design-sync` after a few features instead of after each one.

@@ -1,0 +1,12 @@
+flowchart LR
+    F["FigCraft<br/>design/shell.figcraft"]
+    C["Code<br/>src/"]
+    S["Spec<br/>context/features/"]
+    Y["You<br/>describe a feature"]
+
+    Y -- "<code>/feature define</code><br/>writes the spec" --> S
+
+    F -- "<code>/design</code><br/>layout + theme" --> C
+    C -- "<code>/design-sync</code><br/>screens, components,<br/>theme, renders" --> F
+    S -- "<code>/feature start</code><br/>builds" --> C
+    S -. "<code>/feature load 05 UX</code><br/>drafts a screen<br/>(opt-in)" .-> F
