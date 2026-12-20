@@ -59,7 +59,9 @@ Every feature goes the same way: describe it, read the spec Claude writes, build
 
 <!-- Copied from WORKFLOW.md ("Building a feature with a new screen" and "What to type"): change both together. The diagram is docs/diagrams/feature-flow.mmd, shared with WORKFLOW.md. -->
 
-![Building a feature: /feature define, load (with an optional UX draft), start, test, review, complete, then an optional /design-sync](docs/images/feature-flow.png)
+<img src="docs/images/feature-flow.png" width="500" />
+
+<!-- ![Building a feature: /feature define, load (with an optional UX draft), start, test, review, complete, then an optional /design-sync](docs/images/feature-flow.png)  -->
 
 Blue: `/feature` steps · Purple: FigCraft steps (the `UX` draft, `/design-sync`) · Grey: your steps. `05` stands for your feature's number.
 
