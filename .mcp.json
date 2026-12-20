@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "figcraft": {
+      "command": "${FIGCRAFT_CLI:-figcraft-cli}",
+      "args": ["mcp", "--automation-read-root", "design", "--automation-write-root", "design"]
+    }
+  }
+}
