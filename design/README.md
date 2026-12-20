@@ -38,7 +38,7 @@ To change a component, change the code (or add a shadcn/ui component with `npx s
 
 ## Pages
 
-- **Components**: every component, one main per name, states as variants.
+- **Components**: every component, one main per name, states as variants. Also `ScreenTemplate`, a design-only helper for drafts (see below).
 - **Shell**: whole windows built from instances: `Home`, `Item`, `Settings` (Light) and `Item (Dark)`.
 - **Components screen**: the app's Components view, every component in use: `Components` (Light) and `Components (Dark)`.
 
@@ -115,6 +115,12 @@ Arrangement, sizes, spacing, order, backgrounds and borders, and which component
 | `LibrariesCard` | | `src/components/settings/LibrariesCard.tsx` |
 | `AuthorCard` | | `src/components/settings/AuthorCard.tsx` |
 | Components screen frames (`Components`, `Components (Dark)`) and their `ComponentsScreen` | | `src/components/sample/ComponentsScreen.tsx`; each card: `ShowcaseCard` and `Example` in `src/components/sample/components/Showcase.tsx`, the examples in the `*Card(s).tsx` files next to it |
+
+### Design-only helpers (no React counterpart)
+
+| FigCraft | Properties | Use |
+| --- | --- | --- |
+| `ScreenTemplate` | `content` (slot), `showRightPanel` | A whole 1280×800 window: `TopBar`, `LeftPanel`, the main area (muted background, 28/24 padding) and `RightPanel`. A draft places an instance and fills only `content`, so the window isn't rebuilt layer by layer. `/design` and `/design-sync` don't map it to code. |
 
 ### Variables
 

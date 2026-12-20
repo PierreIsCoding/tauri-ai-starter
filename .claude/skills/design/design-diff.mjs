@@ -168,13 +168,14 @@ function checkComponents(path) {
     .map((n) => n.name);
 
   // Tables in design/README.md, by the heading above them.
-  const tables = { code: [], design: [], noCopy: [] };
+  const tables = { code: [], design: [], noCopy: [], helper: [] };
   let current = null;
   for (const line of readFileSync("design/README.md", "utf8").split(/\r?\n/)) {
     if (line.startsWith("#")) {
       current = /owned by the code/i.test(line) ? "code"
         : /owned by the design/i.test(line) ? "design"
-        : /without a FigCraft copy/i.test(line) ? "noCopy" : null;
+        : /without a FigCraft copy/i.test(line) ? "noCopy"
+        : /design-only helpers/i.test(line) ? "helper" : null;
       continue;
     }
     if (!current || !line.startsWith("|") || /^\|\s*-/.test(line)) continue;
@@ -185,7 +186,7 @@ function checkComponents(path) {
     tables[current].push({ name, files });
   }
 
-  const mapped = [...tables.code, ...tables.design].map((r) => r.name);
+  const mapped = [...tables.code, ...tables.design, ...tables.helper].map((r) => r.name);
   const listedFiles = new Set(Object.values(tables).flat().flatMap((r) => r.files));
   const uiFiles = readdirSync("src/components/ui")
     .filter((f) => f.endsWith(".tsx"))

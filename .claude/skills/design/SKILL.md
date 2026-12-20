@@ -30,6 +30,7 @@ If the user said what changed ($ARGUMENTS), start there, but still check the res
    - Layout (owned by the design) → its React file. Change only what the design changed (arrangement, sizes, spacing, order, backgrounds, borders, which components and icons go where), with Tailwind classes and theme variables. The components placed in it stay as they are.
    - An icon → the Lucide icon of the same name from `lucide-react`.
    - A page named after a feature (`NN · Name`, see `/feature load`) is a design draft waiting for `/feature start`: leave it alone.
+   - `ScreenTemplate` is a design-only helper for drafts (see "Design-only helpers" in `design/README.md`): no code to change. When a change to the shell (`TopBar`, `LeftPanel`, `MainArea` padding or background, `RightPanel`) doesn't reach it on its own, make its copy match.
    - A new component or screen, or a component on any other page than Components and Shell → don't build it. Ask whether the user means it as a custom component or screen to build; if so, suggest `/feature define` with a description taken from the design, and stop for the user.
    - A renamed or deleted component or variable → ask before renaming or deleting anything in the code.
 

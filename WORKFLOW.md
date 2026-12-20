@@ -120,7 +120,7 @@ Rule of thumb:
 
 How to start each one:
 
-**In FigCraft.** Describe the screen in plain words and ask for a draft on a page of its own (for example `Playground`). Claude builds it from the existing components and Theme variables, saves, and touches no code. Don't like it? Delete the page.
+**In FigCraft.** Describe the screen in plain words and ask for a draft on a page of its own (for example `Playground`). Claude starts from a `ScreenTemplate` instance (the whole window, ready-made) and fills only its content area from the existing components and Theme variables, then saves and touches no code. Don't like it? Delete the page.
 
 **In the real app.** Describe the screen in plain words and ask Claude to build it as an experiment on a branch of its own (for example `experiment/dashboard`). Try it in `npm run tauri dev`. Don't like it? Claude switches back to `main` and deletes the branch. Like it? Make it a feature, below.
 
