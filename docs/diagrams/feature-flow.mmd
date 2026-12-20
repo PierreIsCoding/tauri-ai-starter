@@ -1,8 +1,9 @@
 flowchart TD
     A["You describe<br/>the feature"] --> DF["<code>/feature define</code><br/>writes the spec<br/>05-name-spec.md<br/>in context/features/,<br/>adds its index row"]
     DF --> RS["You read the spec,<br/>answer open questions,<br/>approve libraries"]
-    RS -- "otherwise" --> LN["<code>/feature load 05</code><br/>loads the spec"]
-    RS -- "you want<br/>a UX draft" --> LU["<code>/feature load 05 UX</code><br/>loads the spec"]
+    RS --> ST{"Start implementing<br/>the feature with<br/>or without updating<br/>the UX first?"}
+    ST -- "otherwise" --> LN["<code>/feature load 05</code><br/>loads the spec"]
+    ST -- "you want<br/>a UX draft" --> LU["<code>/feature load 05 UX</code><br/>loads the spec"]
     LN --> Q{"Does the<br/>feature change<br/>the UI? Claude<br/>asks: draft<br/>the UX?"}
     Q -- "no UI change,<br/>or you answer No" --> E
     Q -- "you answer Yes" --> D
@@ -19,6 +20,6 @@ flowchart TD
     classDef you fill:#F1F5F9,stroke:#64748B,color:#0F172A
     classDef feature fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
     classDef figcraft fill:#F3E8FF,stroke:#9333EA,color:#581C87
-    class A,RS,R,Y you
+    class A,RS,ST,R,Y you
     class DF,LU,LN,Q,E,T1,T2,K feature
     class D,X figcraft
