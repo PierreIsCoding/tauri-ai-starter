@@ -118,6 +118,16 @@ Rule of thumb:
 - **Draft in FigCraft** when you want to adjust the look yourself (spacing, sizes, arrangement): your edits by hand cost nothing.
 - **Sketch it yourself in FigCraft, then let Claude build it.** The cheapest mix: you place the existing components on a page of your own; Claude only reads it and writes the code.
 
+**Measuring the difference yourself.** The table says "more" and "less" because the real numbers depend on the screen. To get yours, compare one small screen both ways:
+
+1. **`/context`** shows how full the conversation is, in tokens. Note the number.
+2. Ask Claude to draft a small screen in FigCraft on a test page (for example a header, a card and a few inputs).
+3. **`/context`** again: the difference is roughly what the draft cost.
+4. Optionally, ask for the same screen in code on a throwaway branch, and measure it the same way.
+5. Delete the test page and the branch.
+
+It's a rough measure: `/context` shows how much the conversation grew, not the exact bill, and one small screen is a single sample. The measurement costs about as much as the drafts themselves.
+
 How to start each one:
 
 **In FigCraft.** Describe the screen in plain words and ask for a draft on a page of its own (for example `Playground`). Claude starts from a `ScreenTemplate` instance (the whole window, ready-made) and fills only its content area from the existing components and Theme variables, then saves and touches no code. Don't like it? Delete the page.
