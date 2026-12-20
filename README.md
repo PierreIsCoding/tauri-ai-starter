@@ -61,8 +61,6 @@ Every feature goes the same way: describe it, read the spec Claude writes, build
 
 <img src="docs/images/feature-flow.png" width="500" alt="Building a feature: /feature define, load (with an optional UX draft), start, test, review, complete, then an optional /design-sync" />
 
-<!-- ![Building a feature: /feature define, load (with an optional UX draft), start, test, review, complete, then an optional /design-sync](docs/images/feature-flow.png)  -->
-
 Blue: `/feature` steps · Purple: FigCraft steps (the `UX` draft, `/design-sync`) · Grey: your steps. `05` stands for your feature's number.
 
 ### What to type
