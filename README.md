@@ -61,23 +61,23 @@ Every feature goes the same way: describe it, read the spec Claude writes, build
 
 ```mermaid
 flowchart TD
-    A["You describe the feature"] --> DF["<b>/feature define</b><br/>writes context/features/05-name-spec.md<br/>next number, row in the index"]
-    DF --> RS["You read the spec,<br/>answer open questions, approve libraries"]
-    RS -- "otherwise" --> LN["<b>/feature load 05</b><br/>loads the spec"]
-    RS -- "you want a UX draft" --> LU["<b>/feature load 05 UX</b><br/>loads the spec"]
-    LN --> Q{"Does the feature<br/>change the UI?<br/>Claude asks: draft the UX?"}
-    Q -- "no UI change, or you answer No" --> E
+    A["You describe<br/>the feature"] --> DF["<b>/feature define</b>&nbsp;&nbsp;&nbsp;<br/>writes the spec<br/>05-name-spec.md<br/>in context/features/,<br/>adds its index row"]
+    DF --> RS["You read the spec,<br/>answer open questions,<br/>approve libraries"]
+    RS -- "otherwise" --> LN["<b>/feature load 05</b>&nbsp;&nbsp;&nbsp;<br/>loads the spec"]
+    RS -- "you want<br/>a UX draft" --> LU["<b>/feature load 05 UX</b>&nbsp;&nbsp;&nbsp;<br/>loads the spec"]
+    LN --> Q{"Does the<br/>feature change<br/>the UI? Claude<br/>asks: draft<br/>the UX?"}
+    Q -- "no UI change,<br/>or you answer No" --> E
     Q -- "you answer Yes" --> D
-    LU --> D["Claude drafts the screen in FigCraft<br/>page '05 · Name', existing components"]
-    D --> R["You review and change the layout<br/>in FigCraft, then save"]
-    R --> E["<b>/feature start</b><br/>branch, builds (to the draft, if there is one)"]
-    E --> T1["<b>/feature test</b><br/>unit tests"]
-    T1 --> T2["<b>/feature review</b><br/>goals, build, checks"]
-    T2 --> K["<b>/feature complete</b><br/>commit, merge to main"]
-    K --> Y{"Update the FigCraft file<br/>to match the new code?"}
-    Y -- "no" --> Z["Done. The FigCraft file<br/>doesn't show this feature yet"]
-    Y -- "yes" --> X["<b>/design-sync</b><br/>copies the code into the FigCraft file:<br/>screen on the Shell page, draft page removed,<br/>components, renders, mapping"]
-    X --> Done["Done. The FigCraft file<br/>matches the code"]
+    LU --> D["Claude drafts the<br/>screen in FigCraft<br/>page '05 · Name',<br/>existing components"]
+    D --> R["You review and<br/>change the layout<br/>in FigCraft, then save"]
+    R --> E["<b>/feature start</b>&nbsp;&nbsp;&nbsp;<br/>branch, builds<br/>(to the draft,<br/>if there is one)"]
+    E --> T1["<b>/feature test</b>&nbsp;&nbsp;&nbsp;<br/>unit tests"]
+    T1 --> T2["<b>/feature review</b>&nbsp;&nbsp;&nbsp;<br/>goals, build, checks"]
+    T2 --> K["<b>/feature complete</b>&nbsp;&nbsp;&nbsp;<br/>commit, merge to main"]
+    K --> Y{"Update the<br/>FigCraft file<br/>to match the<br/>new code?"}
+    Y -- "no" --> Z["Done. The FigCraft<br/>file doesn't show<br/>this feature yet"]
+    Y -- "yes" --> X["<b>/design-sync</b>&nbsp;&nbsp;&nbsp;<br/>copies the code into<br/>the FigCraft file:<br/>screen on the Shell page,<br/>draft page removed,<br/>components, renders,<br/>mapping"]
+    X --> Done["Done. The FigCraft<br/>file matches the code"]
     classDef you fill:#F1F5F9,stroke:#64748B,color:#0F172A
     classDef feature fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
     classDef figcraft fill:#F3E8FF,stroke:#9333EA,color:#581C87

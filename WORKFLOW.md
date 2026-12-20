@@ -64,12 +64,12 @@ flowchart LR
     S["Spec<br/>context/features/"]
     Y["You<br/>describe a feature"]
 
-    Y -- "<b>/feature define</b><br/>writes the spec" --> S
+    Y -- "<b>/feature define</b>&nbsp;&nbsp;&nbsp;<br/>writes the spec" --> S
 
-    F -- "<b>/design</b><br/>layout + theme" --> C
-    C -- "<b>/design-sync</b><br/>screens, components,<br/>theme, renders" --> F
-    S -- "<b>/feature start</b><br/>builds" --> C
-    S -. "<b>/feature load 05 UX</b><br/>drafts a screen (opt-in)" .-> F
+    F -- "<b>/design</b>&nbsp;&nbsp;&nbsp;<br/>layout + theme" --> C
+    C -- "<b>/design-sync</b>&nbsp;&nbsp;&nbsp;<br/>screens, components,<br/>theme, renders" --> F
+    S -- "<b>/feature start</b>&nbsp;&nbsp;&nbsp;<br/>builds" --> C
+    S -. "<b>/feature load 05 UX</b>&nbsp;&nbsp;&nbsp;<br/>drafts a screen<br/>(opt-in)" .-> F
 ```
 
 | Skill | Direction | What it does |
@@ -112,23 +112,23 @@ Define the feature first, then load it, with a UX draft when you want one, then 
 
 ```mermaid
 flowchart TD
-    A["You describe the feature"] --> DF["<b>/feature define</b><br/>writes context/features/05-name-spec.md<br/>next number, row in the index"]
-    DF --> RS["You read the spec,<br/>answer open questions, approve libraries"]
-    RS -- "otherwise" --> LN["<b>/feature load 05</b><br/>loads the spec"]
-    RS -- "you want a UX draft" --> LU["<b>/feature load 05 UX</b><br/>loads the spec"]
-    LN --> Q{"Does the feature<br/>change the UI?<br/>Claude asks: draft the UX?"}
-    Q -- "no UI change, or you answer No" --> E
+    A["You describe<br/>the feature"] --> DF["<b>/feature define</b>&nbsp;&nbsp;&nbsp;<br/>writes the spec<br/>05-name-spec.md<br/>in context/features/,<br/>adds its index row"]
+    DF --> RS["You read the spec,<br/>answer open questions,<br/>approve libraries"]
+    RS -- "otherwise" --> LN["<b>/feature load 05</b>&nbsp;&nbsp;&nbsp;<br/>loads the spec"]
+    RS -- "you want<br/>a UX draft" --> LU["<b>/feature load 05 UX</b>&nbsp;&nbsp;&nbsp;<br/>loads the spec"]
+    LN --> Q{"Does the<br/>feature change<br/>the UI? Claude<br/>asks: draft<br/>the UX?"}
+    Q -- "no UI change,<br/>or you answer No" --> E
     Q -- "you answer Yes" --> D
-    LU --> D["Claude drafts the screen in FigCraft<br/>page '05 · Name', existing components"]
-    D --> R["You review and change the layout<br/>in FigCraft, then save"]
-    R --> E["<b>/feature start</b><br/>branch, builds (to the draft, if there is one)"]
-    E --> T1["<b>/feature test</b><br/>unit tests"]
-    T1 --> T2["<b>/feature review</b><br/>goals, build, checks"]
-    T2 --> K["<b>/feature complete</b><br/>commit, merge to main"]
-    K --> Y{"Update the FigCraft file<br/>to match the new code?"}
-    Y -- "no" --> Z["Done. The FigCraft file<br/>doesn't show this feature yet"]
-    Y -- "yes" --> X["<b>/design-sync</b><br/>copies the code into the FigCraft file:<br/>screen on the Shell page, draft page removed,<br/>components, renders, mapping"]
-    X --> Done["Done. The FigCraft file<br/>matches the code"]
+    LU --> D["Claude drafts the<br/>screen in FigCraft<br/>page '05 · Name',<br/>existing components"]
+    D --> R["You review and<br/>change the layout<br/>in FigCraft, then save"]
+    R --> E["<b>/feature start</b>&nbsp;&nbsp;&nbsp;<br/>branch, builds<br/>(to the draft,<br/>if there is one)"]
+    E --> T1["<b>/feature test</b>&nbsp;&nbsp;&nbsp;<br/>unit tests"]
+    T1 --> T2["<b>/feature review</b>&nbsp;&nbsp;&nbsp;<br/>goals, build, checks"]
+    T2 --> K["<b>/feature complete</b>&nbsp;&nbsp;&nbsp;<br/>commit, merge to main"]
+    K --> Y{"Update the<br/>FigCraft file<br/>to match the<br/>new code?"}
+    Y -- "no" --> Z["Done. The FigCraft<br/>file doesn't show<br/>this feature yet"]
+    Y -- "yes" --> X["<b>/design-sync</b>&nbsp;&nbsp;&nbsp;<br/>copies the code into<br/>the FigCraft file:<br/>screen on the Shell page,<br/>draft page removed,<br/>components, renders,<br/>mapping"]
+    X --> Done["Done. The FigCraft<br/>file matches the code"]
     classDef you fill:#F1F5F9,stroke:#64748B,color:#0F172A
     classDef feature fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
     classDef figcraft fill:#F3E8FF,stroke:#9333EA,color:#581C87
@@ -145,17 +145,17 @@ For changes that start in the design: moving things, spacing, panel sizes, colou
 
 ```mermaid
 flowchart TD
-    A["You change the design in FigCraft and save"] --> B["<b>/design</b><br/>compares the file with the code"]
+    A["You change the design<br/>in FigCraft and save"] --> B["<b>/design</b>&nbsp;&nbsp;&nbsp;<br/>compares the file<br/>with the code"]
     B --> C{"What changed?"}
-    C -- "layout" --> L["The layout file changes<br/>AppShell.tsx, TopBar.tsx, a screen..."]
+    C -- "layout" --> L["The layout file changes<br/>AppShell.tsx, TopBar.tsx,<br/>a screen..."]
     C -- "Theme variable" --> V["src/index.css<br/>converted to oklch"]
-    C -- "a component<br/>(Button, Tab, ...)" --> N["Not carried into the app<br/>reported, FigCraft copy set back"]
-    C -- "new screen or component" --> P["Not built. Claude suggests<br/><b>/feature define</b><br/>then the feature route"]
-    C -- "a page 'NN · Name'" --> W["Left alone: a draft waiting for<br/><b>/feature start</b>"]
-    C -- "nothing, or unsaved" --> U["Stops: save in FigCraft and run again"]
+    C -- "a component<br/>(Button, Tab, ...)" --> N["Not carried into the app<br/>reported, FigCraft copy<br/>set back"]
+    C -- "new screen<br/>or component" --> P["Not built.<br/>Claude suggests<br/><b>/feature define</b>&nbsp;&nbsp;&nbsp;<br/>then the feature route"]
+    C -- "a page 'NN · Name'" --> W["Left alone: a draft<br/>waiting for<br/><b>/feature start</b>&nbsp;&nbsp;&nbsp;"]
+    C -- "nothing, or unsaved" --> U["Stops: save in FigCraft<br/>and run again"]
     L --> Bld["npm run build"]
     V --> Bld
-    Bld --> Chk["You check in npm run tauri dev, Light and Dark"]
+    Bld --> Chk["You check in<br/>npm run tauri dev,<br/>Light and Dark"]
 ```
 
 ## Changing a component
@@ -164,8 +164,8 @@ Components are changed in the code, never in FigCraft.
 
 ```mermaid
 flowchart LR
-    A["Change the component in code<br/>or npx shadcn@latest add"] --> B["Check in the app"]
-    B --> C["<b>/design-sync</b><br/>updates its copy in FigCraft"]
+    A["Change the component<br/>in code, or<br/>npx shadcn@latest add"] --> B["Check in the app"]
+    B --> C["<b>/design-sync</b>&nbsp;&nbsp;&nbsp;<br/>updates its copy<br/>in FigCraft"]
 ```
 
 ## Good to know
