@@ -37,6 +37,8 @@ Then search the whole folder (ignoring letter case) for `tauri-ai-starter`, `tau
 - `CLAUDE.md`: the title, the one-sentence description, and the project's own rules under Non-negotiables.
 - `context/project-overview.md`: fill in each section (the HTML comments say what goes there).
 - `context/screenshots/`: add UI references, if you have them.
+- If the project's data isn't plain Markdown, or its structure differs from the template's: first make the rules in `CLAUDE.md` (the stack line, Non-negotiables) and `context/coding-standards.md` match it, and add the project's own file contract in `context/spec/` (keep `library-layout.md` for the settings files). Otherwise Claude stops at every clash and asks.
+- Pick words that don't clash with the template's own: Library (the settings folder), Theme (light/dark), View (the left panel's screens).
 
 ## 3. First feature spec
 
