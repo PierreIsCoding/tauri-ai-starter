@@ -18,7 +18,7 @@ This template gives the agent a working app, written rules and a fixed routine, 
 - **Context the agent reads every time.** `CLAUDE.md` holds the rules: Markdown is the source of truth, a rewrite changes only what it touches, the UI never waits on the network or AI, Tauri 2 only, no new library without asking. `context/` holds the product overview, the coding standards and the file-format contracts.
 - **One feature at a time, spec first.** `/feature define` turns a sentence into a numbered spec you review. `/feature start` builds it on a branch, `/feature test` and `/feature review` check it (build, `cargo fmt`, `clippy`, tests) and `/feature complete` merges it. You stay in charge at every step.
 - **A design that stays true (optional).** A [FigCraft](https://getartcraft.com/apps/figcraft) file mirrors the app. Change a layout or a colour there and `/design` carries it into the code; after a build, `/design-sync` updates the design. The components stay owned by the code, so the two never disagree about what a button looks like.
-- **Cheap by default.** The expensive steps (drafting a screen in FigCraft, syncing the design) only run when you ask, so everyday features cost few tokens.
+- **Cheap by default.** The expensive steps (drafting a screen in FigCraft, updating the FigCraft file to match the code) only run when you ask, so everyday features cost few tokens.
 
 ## Why use it
 
@@ -71,10 +71,10 @@ flowchart TD
     E --> T1["<b>/feature test</b><br/>unit tests"]
     T1 --> T2["<b>/feature review</b><br/>goals, build, checks"]
     T2 --> K["<b>/feature complete</b><br/>commit, merge to main"]
-    K --> Y{"Sync the design?"}
-    Y -- skip --> Z["Done: the design file lags behind"]
-    Y -- yes --> X["<b>/design-sync</b><br/>screen on the Shell page, draft page removed,<br/>components, renders, mapping"]
-    X --> Done["Done: design and code match"]
+    K --> Y{"Update the FigCraft file<br/>to match the new code?"}
+    Y -- "no" --> Z["Done. The FigCraft file<br/>doesn't show this feature yet"]
+    Y -- "yes" --> X["<b>/design-sync</b><br/>copies the code into the FigCraft file:<br/>screen on the Shell page, draft page removed,<br/>components, renders, mapping"]
+    X --> Done["Done. The FigCraft file<br/>matches the code"]
     classDef you fill:#F1F5F9,stroke:#64748B,color:#0F172A
     classDef feature fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
     classDef figcraft fill:#F3E8FF,stroke:#9333EA,color:#581C87
@@ -111,7 +111,7 @@ Blue: `/feature` steps · Purple: FigCraft steps (the `UX` draft, `/design-sync`
 
 | Command | Argument | What it does | Example |
 | --- | --- | --- | --- |
-| **`/design-sync [<number>]`** | optional feature number or name to sync from; empty syncs everything changed in the code since the design was last committed | Brings FigCraft up to date with the code | `/design-sync`, `/design-sync 05` |
+| **`/design-sync [<number>]`** | optional feature number or name to take from the code; empty takes everything changed in the code since the FigCraft file was last committed | Updates the FigCraft file to match the code | `/design-sync`, `/design-sync 05` |
 
 <!-- End of the copy from WORKFLOW.md. -->
 

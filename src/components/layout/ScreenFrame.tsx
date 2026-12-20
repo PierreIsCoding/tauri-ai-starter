@@ -31,15 +31,15 @@ interface CardScreenProps {
 }
 
 /**
- * A screen whose content sits in a white card that fills the main area's height and scrolls
- * inside; the active tab joins it.
+ * A screen whose content sits in a white card as tall as its content, up to the main area's
+ * height, where it starts to scroll inside; the active tab joins it.
  */
 export function CardScreen({ children, joined = false, scrollRef }: CardScreenProps) {
   return (
     <FixedScreen className={cn(joined && "pt-0")}>
       <div
         ref={scrollRef}
-        className="min-h-0 flex-1 overflow-y-auto rounded-xl border bg-background px-6 py-5"
+        className="min-h-0 overflow-y-auto rounded-xl border bg-background px-6 py-5"
       >
         {children}
       </div>

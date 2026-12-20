@@ -76,7 +76,7 @@ flowchart LR
 | --- | --- | --- |
 | `/feature` | description → spec → design draft → code | `define` writes a new, auto-numbered spec; `load <number> UX` drafts a screen in FigCraft for review (opt-in; without `UX` it asks when the feature changes the UI); then it builds, tests, reviews and merges. |
 | `/design` | design → code | Carries **layout and theme** changes from FigCraft into the code. Component edits are not carried: they're reported and the FigCraft copy is set back. |
-| `/design-sync` | code → design | After a build, brings FigCraft up to date with the code: the new screen on the Shell page, component copies, theme values, renders, the mapping. Optional. |
+| `/design-sync` | code → design | After a build, updates the FigCraft file to match the code: the new screen on the Shell page, component copies, theme values, renders, the mapping. Optional. |
 
 ### What to type
 
@@ -104,11 +104,11 @@ flowchart LR
 
 | Command | Argument | What it does | Example |
 | --- | --- | --- | --- |
-| **`/design-sync [<number>]`** | optional feature number or name to sync from; empty syncs everything changed in the code since the design was last committed | Brings FigCraft up to date with the code | `/design-sync`, `/design-sync 05` |
+| **`/design-sync [<number>]`** | optional feature number or name to take from the code; empty takes everything changed in the code since the FigCraft file was last committed | Updates the FigCraft file to match the code | `/design-sync`, `/design-sync 05` |
 
 ## Building a feature with a new screen
 
-Define the feature first, then load it, with a UX draft when you want one, then code, then an optional sync. The draft and the sync cost the most tokens, so both are opt-in. `/feature load 05 UX` (with your feature's number) drafts straight away; plain `/feature load 05` asks in a selection menu when the feature changes the UI.
+Define the feature first, then load it, with a UX draft when you want one, then code, then, if you want, an update of the FigCraft file to match the new code (`/design-sync`). The draft and that update cost the most tokens, so both are opt-in. `/feature load 05 UX` (with your feature's number) drafts straight away; plain `/feature load 05` asks in a selection menu when the feature changes the UI.
 
 ```mermaid
 flowchart TD
@@ -125,10 +125,10 @@ flowchart TD
     E --> T1["<b>/feature test</b><br/>unit tests"]
     T1 --> T2["<b>/feature review</b><br/>goals, build, checks"]
     T2 --> K["<b>/feature complete</b><br/>commit, merge to main"]
-    K --> Y{"Sync the design?"}
-    Y -- skip --> Z["Done: the design file lags behind"]
-    Y -- yes --> X["<b>/design-sync</b><br/>screen on the Shell page, draft page removed,<br/>components, renders, mapping"]
-    X --> Done["Done: design and code match"]
+    K --> Y{"Update the FigCraft file<br/>to match the new code?"}
+    Y -- "no" --> Z["Done. The FigCraft file<br/>doesn't show this feature yet"]
+    Y -- "yes" --> X["<b>/design-sync</b><br/>copies the code into the FigCraft file:<br/>screen on the Shell page, draft page removed,<br/>components, renders, mapping"]
+    X --> Done["Done. The FigCraft file<br/>matches the code"]
     classDef you fill:#F1F5F9,stroke:#64748B,color:#0F172A
     classDef feature fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
     classDef figcraft fill:#F3E8FF,stroke:#9333EA,color:#581C87
