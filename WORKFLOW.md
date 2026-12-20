@@ -101,6 +101,35 @@ Define the feature first, then load it, with a UX draft when you want one, then 
 
 Blue: `/feature` steps · Purple: FigCraft steps (the `UX` draft, `/design-sync`) · Grey: your steps. `05` stands for your feature's number.
 
+## Trying out a screen idea
+
+An experiment can be drafted in FigCraft or in the real app. For the same screen, a FigCraft draft costs Claude more tokens: code is compact (the components already exist, a screen is one file), while FigCraft is built layer by layer through the MCP, and Claude reads every result back.
+
+| | FigCraft draft | Draft in the real app (a branch) |
+| --- | --- | --- |
+| Tokens for Claude to build it | More | Less |
+| Changing it yourself | Free: drag, resize, recolour by hand | Edit the code, or ask Claude again (more tokens) |
+| What you see | A picture: no clicks, scrolling or real data | The real thing: it works, light and dark |
+| Throwing it away | Delete the page | Delete the branch |
+
+Rule of thumb:
+
+- **Draft in the real app** when you'll steer by describing changes to Claude, or want to feel how the screen behaves. It's cheaper and shows the truth.
+- **Draft in FigCraft** when you want to adjust the look yourself (spacing, sizes, arrangement): your edits by hand cost nothing.
+- **Sketch it yourself in FigCraft, then let Claude build it.** The cheapest mix: you place the existing components on a page of your own; Claude only reads it and writes the code.
+
+How to start each one:
+
+**In FigCraft.** Describe the screen in plain words and ask for a draft on a page of its own (for example `Playground`). Claude builds it from the existing components and Theme variables, saves, and touches no code. Don't like it? Delete the page.
+
+**In the real app.** Describe the screen in plain words and ask Claude to build it as an experiment on a branch of its own (for example `experiment/dashboard`). Try it in `npm run tauri dev`. Don't like it? Claude switches back to `main` and deletes the branch. Like it? Make it a feature, below.
+
+**From an experiment to a feature.**
+
+1. **`/feature define <description>`** writes the spec; mention the experiment (the FigCraft page or the branch).
+2. **`/feature load 05`** loads it; tell Claude to use the page `Playground` as the draft, if there is one.
+3. **`/feature start`** builds it (to that page), then test, review and complete as usual.
+
 ## Changing the layout or theme in FigCraft
 
 For changes that start in the design: moving things, spacing, panel sizes, colours.
