@@ -97,7 +97,7 @@ Every shadcn/ui component in `src/components/ui/` has a copy except `ScrollArea`
 
 Define the feature first, then load it, with a UX draft when you want one, then code, then, if you want, an update of the FigCraft file to match the new code (`/design-sync`). The draft and that update cost the most tokens, so both are opt-in. `/feature load 05 UX` (with your feature's number) drafts straight away; plain `/feature load 05` asks in a selection menu when the feature changes the UI.
 
-<img src="docs/images/feature-flow.png" width="500" />
+<img src="docs/images/feature-flow.png" width="500" alt="Building a feature: /feature define, load (with an optional UX draft), start, test, review, complete, then an optional /design-sync" />
 
 Blue: `/feature` steps · Purple: FigCraft steps (the `UX` draft, `/design-sync`) · Grey: your steps. `05` stands for your feature's number.
 
